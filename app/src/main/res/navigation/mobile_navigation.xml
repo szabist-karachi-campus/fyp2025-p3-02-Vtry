@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/loginFragment">
+
+    <!-- Login Fragment -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.myapp.ui.login.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/login_fragment">
+
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_nav_Home"
+            app:destination="@id/nav_home" />
+        <action
+            android:id="@+id/action_loginFragment_to_adminHomePageFragment"
+            app:destination="@id/adminHomePageFragment" />
+
+        <action
+            android:id="@+id/action_loginFragment_to_vendorHomePageFragment"
+            app:destination="@id/vendorHomePageFragment" />
+
+    </fragment>
+
+    <!-- Register Fragment -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.myapp.ui.register.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/register_fragment">
+
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+
+    <!-- Admin Home Page Fragment -->
+    <fragment
+        android:id="@+id/adminHomePageFragment"
+        android:name="com.example.myapp.ui.admin.AdminHomePageFragment"
+        android:label="Admin Home Page"
+        tools:layout="@layout/fragment_admin_home_page" />
+
+    <!-- Customer Home Page Fragment -->
+    <fragment
+        android:id="@+id/customerHomePageFragment"
+        android:name="com.example.myapp.ui.customer.CustomerHomePageFragment"
+        android:label="Customer Home Page"
+        tools:layout="@layout/fragment_customer_home_page" />
+
+    <!-- Vendor Home Page Fragment -->
+    <fragment
+        android:id="@+id/vendorHomePageFragment"
+        android:name="com.example.myapp.ui.vendor.VendorHomePageFragment"
+        android:label="Vendor Home Page"
+        tools:layout="@layout/fragment_vendor_home_page" />
+
+    <!-- Home Fragment -->
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.myapp.ui.home.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home" >
+
+        <!-- Navigation to MenSunglassesFragment -->
+        <action
+            android:id="@+id/action_homeFragment_to_menSunglassesFragment"
+            app:destination="@id/nav_men_sunglasses" />
+
+        <!-- Navigation to WomenSunglassesFragment -->
+        <action
+            android:id="@+id/action_homeFragment_to_womenSunglassesFragment"
+            app:destination="@id/nav_women_sunglasses" />
+
+        <!-- Navigation to EyesightSunglassesFragment -->
+        <action
+            android:id="@+id/action_homeFragment_to_eyesightSunglassesFragment"
+            app:destination="@id/nav_eyesight_sunglasses" />
+
+    </fragment>
+
+    <!-- About Us Fragment -->
+    <fragment
+        android:id="@+id/nav_gallery"
+        android:name="com.example.myapp.ui.gallery.GalleryFragment"
+        android:label="@string/menu_gallery"
+        tools:layout="@layout/fragment_gallery" />
+
+    <!-- Men Sunglasses Fragment -->
+    <fragment
+        android:id="@+id/nav_men_sunglasses"
+        android:name="com.example.myapp.ui.sunglasses.Men.MenSunglassesFragment"
+        android:label="@string/menu_men_sunglasses"
+        tools:layout="@layout/fragment_men_sunglasses" />
+
+    <!-- Women Sunglasses Fragment -->
+    <fragment
+        android:id="@+id/nav_women_sunglasses"
+        android:name="com.example.myapp.ui.sunglasses.Women.WomenSunglassesFragment"
+        android:label="@string/menu_women_sunglasses"
+        tools:layout="@layout/fragment_women_sunglasses" />
+
+    <!-- Eyesight Sunglasses Fragment -->
+    <fragment
+        android:id="@+id/nav_eyesight_sunglasses"
+        android:name="com.example.myapp.ui.sunglasses.Eyesight.EyesightSunglassesFragment"
+        android:label="@string/menu_eyesight_sunglasses"
+        tools:layout="@layout/fragment_eyesight_sunglasses" />
+
+    <!-- Review Fragment -->
+    <fragment
+        android:id="@+id/nav_review"
+        android:name="com.example.myapp.ui.review.ReviewFragment"
+        android:label="@string/menu_review"
+        tools:layout="@layout/fragment_review" />
+
+    <!-- Product Detail Fragment -->
+    <fragment
+        android:id="@+id/productDetailFragment"
+        android:name="com.example.myapp.ui.sunglasses.ProductDetailFragment"
+        android:label="Product Details"
+        tools:layout="@layout/sunglasses_detail_fragment" />
+
+    <!-- Cart Fragment -->
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.example.myapp.ui.cart.CartFragment"
+        android:label="Cart"
+        tools:layout="@layout/fragment_cart" />
+
+    <!-- Actions for navigating to product details -->
+    <action
+        android:id="@+id/action_menSunglassesFragment_to_productDetailFragment"
+        app:destination="@id/productDetailFragment" />
+
+    <action
+        android:id="@+id/action_womenSunglassesFragment_to_productDetailFragment"
+        app:destination="@id/productDetailFragment" />
+
+    <action
+        android:id="@+id/action_eyesightSunglassesFragment_to_productDetailFragment"
+        app:destination="@id/productDetailFragment" />
+
+</navigation>

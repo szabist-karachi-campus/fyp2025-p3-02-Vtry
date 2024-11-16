@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Vtry</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">About Us</string>
+    <string name="menu_men_sunglasses">Men</string>
+    <string name="menu_women_sunglasses">Women</string>
+    <string name="menu_eyesight_sunglasses">Kids</string>
+    <string name="menu_review">Review</string>
+    <string name="cart_item_image">Image of cart item</string>
+    <string name="delete_item">Delete Item"</string>
+    <string name="image">Image</string>
+
+    <!-- Categories-->
+    <string-array name="user_roles">
+        <item>Customer</item>
+        <item>Vendor</item>
+    </string-array>
+
+    <string-array name="category_options">
+        <item>All</item>
+        <item>Sunglasses</item>
+        <item>Caps</item>
+    </string-array>
+</resources>

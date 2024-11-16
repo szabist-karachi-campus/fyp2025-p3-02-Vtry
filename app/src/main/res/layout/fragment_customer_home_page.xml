@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Example UI elements for Customer Home Page -->
+    <TextView
+        android:id="@+id/customer_welcome_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome, Customer!"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"/>
+
+    <Button
+        android:id="@+id/shop_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Shop Now"
+        android:layout_below="@id/customer_welcome_message"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/view_orders_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="View Orders"
+        android:layout_below="@id/shop_button"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/account_settings_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Account Settings"
+        android:layout_below="@id/view_orders_button"
+        android:layout_marginTop="16dp"/>
+
+</RelativeLayout>
