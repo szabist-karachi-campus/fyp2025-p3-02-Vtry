@@ -77,7 +77,7 @@ class ProductController extends Controller
                 'name' => 'Polarized Glasses',
                 'image' => 'https://img.ebdcdn.com/product/frame/gray/mt6508_0.jpg?im=Resize,width=600,height=300,aspect=fill;UnsharpMask,sigma=1.0,gain=1.0&q=85',
                 'price' => 15.00,
-                'gender' => 'eyesight',
+                'gender' => 'kids',
                 'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
                 'category' => 'sunglasses'
             ],
@@ -85,7 +85,7 @@ class ProductController extends Controller
                 'name' => 'Square Red & Navy Sunglasses',
                 'image' => 'https://img.ebdcdn.com/product/frame/gray/mt6508_0.jpg?im=Resize,width=600,height=300,aspect=fill;UnsharpMask,sigma=1.0,gain=1.0&q=85',
                 'price' => 10.00,
-                'gender' => 'eyesight',
+                'gender' => 'kids',
                 'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
                 'category' => 'sunglasses'
             ],
@@ -93,7 +93,7 @@ class ProductController extends Controller
                 'name' => 'Square Clear Green Sunglasses',
                 'image' => 'https://img.ebdcdn.com/product/frame/gray/mt6508_0.jpg?im=Resize,width=600,height=300,aspect=fill;UnsharpMask,sigma=1.0,gain=1.0&q=85',
                 'price' => 100.0,
-                'gender' => 'eyesight',
+                'gender' => 'kids',
                 'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
                 'category' => 'cap'
             ],
@@ -101,7 +101,7 @@ class ProductController extends Controller
                 'name' => 'Aviator Shiny Gold Sunglasses',
                 'image' => 'https://img.ebdcdn.com/product/frame/gray/mt6508_0.jpg?im=Resize,width=600,height=300,aspect=fill;UnsharpMask,sigma=1.0,gain=1.0&q=85',
                 'price' => 50.00,
-                'gender' => 'eyesight',
+                'gender' => 'kids',
                 'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
                 'category' => 'cap'
             ],

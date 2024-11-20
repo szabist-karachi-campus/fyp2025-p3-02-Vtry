@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Admin;  
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -64,6 +65,10 @@ class AuthController extends Controller
             }
 
             $user = Auth::user();
+            // Check if the logged-in user is admin
+            if ($user->role === 'admin') {
+                return response()->json(['status' => 'success', 'message' => 'Admin login successful', 'user' => $user]);
+            }
             return response()->json(['status' => 'success', 'message' => 'Login successful', 'user' => $user]);
         } catch (\Exception $e) {
             \Log::error('Login failed: '.$e->getMessage());
