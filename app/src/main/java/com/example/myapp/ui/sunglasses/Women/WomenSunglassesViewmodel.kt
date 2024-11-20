@@ -16,8 +16,8 @@ class WomenSunglassesViewmodel(application: Application) : AndroidViewModel(appl
     private val _sunglasses = MutableLiveData<List<Sunglasses>>(emptyList())
     val sunglasses: LiveData<List<Sunglasses>> = _sunglasses
 
-    private val _filteredSunglasses = MutableLiveData<List<Sunglasses>>(emptyList())
-    val filteredSunglasses: LiveData<List<Sunglasses>> = _filteredSunglasses
+//    private val _filteredSunglasses = MutableLiveData<List<Sunglasses>>(emptyList())
+//    val filteredSunglasses: LiveData<List<Sunglasses>> = _filteredSunglasses
 
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
@@ -39,43 +39,13 @@ class WomenSunglassesViewmodel(application: Application) : AndroidViewModel(appl
         })
     }
 
-    fun filterSunglassesByCategory(category: String) {
-        val currentList = _sunglasses.value ?: emptyList()
-        _filteredSunglasses.value = when (category) {
-            "All" -> currentList
-            "Sunglasses" -> currentList.filter { it.category == "sunglasses" }
-            "Caps" -> currentList.filter { it.category == "cap" }
-            else -> emptyList()
-        }
-    }
-}
-
-//import android.util.Log
-//import androidx.lifecycle.LiveData
-//import androidx.lifecycle.MutableLiveData
-//import androidx.lifecycle.ViewModel
-//import androidx.lifecycle.viewModelScope
-//import com.example.myapp.ui.sunglasses.RetrofitInstance
-//import com.example.myapp.ui.sunglasses.Sunglasses
-//import kotlinx.coroutines.launch
-//
-//class WomenSunglassesViewmodel : ViewModel() {
-//    private val _sunglasses = MutableLiveData<List<Sunglasses>>(emptyList())
-//    val sunglasses: LiveData<List<Sunglasses>> = _sunglasses
-//    private val _error = MutableLiveData<String>()
-//    val error: LiveData<String> = _error
-//
-//    init {
-//        viewModelScope.launch {
-//            try {
-//                val allSunglasses = RetrofitInstance.sunglassesApi.getSunglasses()
-//
-//                _sunglasses.value = allSunglasses.filter { it.gender == "women" }
-//            } catch (e: Exception) {
-//                // Handle error
-//                Log.e("WomenSunglassesViewModel", "Error fetching sunglasses", e)
-//                _error.value = "Error fetching sunglasses: ${e.message}"
-//            }
+//    fun filterSunglassesByCategory(category: String) {
+//        val currentList = _sunglasses.value ?: emptyList()
+//        _filteredSunglasses.value = when (category) {
+//            "All" -> currentList
+//            "Sunglasses" -> currentList.filter { it.category == "sunglasses" }
+//            "Caps" -> currentList.filter { it.category == "cap" }
+//            else -> emptyList()
 //        }
 //    }
-//}
+}

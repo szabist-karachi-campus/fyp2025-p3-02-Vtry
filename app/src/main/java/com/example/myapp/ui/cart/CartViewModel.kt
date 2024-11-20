@@ -26,17 +26,6 @@ class CartViewModel : ViewModel() {
         }
     }
 
-    fun placeOrder(): Boolean {
-        val items = _cartItems.value.orEmpty()
-        return if (items.isNotEmpty()) {
-            // Clear the cart after placing the order
-            _cartItems.value = emptyList()
-            true // Return true to indicate the order was successful
-        } else {
-            false // Return false if the cart was empty
-        }
-    }
-
     // Add this method to clear the cart
     fun clearCart() {
         _cartItems.value = emptyList() // Clear the cart items

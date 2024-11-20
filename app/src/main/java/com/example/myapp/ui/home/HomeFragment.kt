@@ -52,7 +52,7 @@ class HomeFragment : Fragment() {
             findNavController().navigate(R.id.action_homeFragment_to_womenSunglassesFragment)
         }
         binding.icon3.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_eyesightSunglassesFragment)
+            findNavController().navigate(R.id.action_homeFragment_to_kidsSunglassesFragment)
         }
     }
 

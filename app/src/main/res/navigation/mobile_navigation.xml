@@ -79,10 +79,10 @@
             android:id="@+id/action_homeFragment_to_womenSunglassesFragment"
             app:destination="@id/nav_women_sunglasses" />
 
-        <!-- Navigation to EyesightSunglassesFragment -->
+        <!-- Navigation to KidsSunglassesFragment -->
         <action
-            android:id="@+id/action_homeFragment_to_eyesightSunglassesFragment"
-            app:destination="@id/nav_eyesight_sunglasses" />
+            android:id="@+id/action_homeFragment_to_kidsSunglassesFragment"
+            app:destination="@id/nav_kids_sunglasses" />
 
     </fragment>
 
@@ -107,12 +107,12 @@
         android:label="@string/menu_women_sunglasses"
         tools:layout="@layout/fragment_women_sunglasses" />
 
-    <!-- Eyesight Sunglasses Fragment -->
+    <!-- Kids Sunglasses Fragment -->
     <fragment
-        android:id="@+id/nav_eyesight_sunglasses"
-        android:name="com.example.myapp.ui.sunglasses.Eyesight.EyesightSunglassesFragment"
-        android:label="@string/menu_eyesight_sunglasses"
-        tools:layout="@layout/fragment_eyesight_sunglasses" />
+        android:id="@+id/nav_kids_sunglasses"
+        android:name="com.example.myapp.ui.sunglasses.Kids.KidsSunglassesFragment"
+        android:label="@string/menu_kids_sunglasses"
+        tools:layout="@layout/fragment_kids_sunglasses" />
 
     <!-- Review Fragment -->
     <fragment
@@ -145,7 +145,7 @@
         app:destination="@id/productDetailFragment" />
 
     <action
-        android:id="@+id/action_eyesightSunglassesFragment_to_productDetailFragment"
+        android:id="@+id/action_kidsSunglassesFragment_to_productDetailFragment"
         app:destination="@id/productDetailFragment" />
 
 </navigation>

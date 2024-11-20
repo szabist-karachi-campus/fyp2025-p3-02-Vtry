@@ -1,4 +1,4 @@
-package com.example.myapp.ui.sunglasses.Eyesight
+package com.example.myapp.ui.sunglasses.Kids
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,20 +10,15 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
-import com.example.myapp.R
-import com.example.myapp.databinding.FragmentEyesightSunglassesBinding
-import com.example.myapp.databinding.SunglassesItemBinding
-import com.example.myapp.ui.sunglasses.Sunglasses
+import com.example.myapp.databinding.FragmentKidsSunglassesBinding
 import com.example.myapp.ui.sunglasses.SunglassesAdapter
 
 
-class EyesightSunglassesFragment : Fragment() {
+class KidsSunglassesFragment : Fragment() {
 
-    private var _binding: FragmentEyesightSunglassesBinding? = null
+    private var _binding: FragmentKidsSunglassesBinding? = null
     private val binding get() = _binding!!
-    private lateinit var viewModel: EyesightSunglassesViewModel
+    private lateinit var viewModel: KidsSunglassesViewModel
     private lateinit var sunglassesAdapter: SunglassesAdapter
 
     override fun onCreateView(
@@ -31,8 +26,8 @@ class EyesightSunglassesFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentEyesightSunglassesBinding.inflate(inflater, container, false)
-        viewModel = ViewModelProvider(this)[EyesightSunglassesViewModel::class.java]
+        _binding = FragmentKidsSunglassesBinding.inflate(inflater, container, false)
+        viewModel = ViewModelProvider(this)[KidsSunglassesViewModel::class.java]
         return binding.root
     }
 
@@ -66,21 +61,21 @@ class EyesightSunglassesFragment : Fragment() {
 
 
         // Observe filtered sunglasses list
-        viewModel.filteredSunglasses.observe(viewLifecycleOwner) { filteredList ->
-            sunglassesAdapter.submitList(filteredList)
-        }
-
-        // Set up Spinner listener for category selection
-        binding.categorySpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                val selectedCategory = parent.getItemAtPosition(position).toString()
-                viewModel.filterSunglassesByCategory(selectedCategory)
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {
-                // Optional: handle case where no category is selected, if needed
-            }
-        }
+//        viewModel.filteredSunglasses.observe(viewLifecycleOwner) { filteredList ->
+//            sunglassesAdapter.submitList(filteredList)
+//        }
+//
+//        // Set up Spinner listener for category selection
+//        binding.categorySpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+//            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+//                val selectedCategory = parent.getItemAtPosition(position).toString()
+//                viewModel.filterSunglassesByCategory(selectedCategory)
+//            }
+//
+//            override fun onNothingSelected(parent: AdapterView<*>) {
+//                // Optional: handle case where no category is selected, if needed
+//            }
+//        }
     }
 
     override fun onDestroyView() {

@@ -11,7 +11,7 @@
     <string name="menu_gallery">About Us</string>
     <string name="menu_men_sunglasses">Men</string>
     <string name="menu_women_sunglasses">Women</string>
-    <string name="menu_eyesight_sunglasses">Kids</string>
+    <string name="menu_kids_sunglasses">Kids</string>
     <string name="menu_review">Review</string>
     <string name="cart_item_image">Image of cart item</string>
     <string name="delete_item">Delete Item"</string>
@@ -23,9 +23,9 @@
         <item>Vendor</item>
     </string-array>
 
-    <string-array name="category_options">
-        <item>All</item>
-        <item>Sunglasses</item>
-        <item>Caps</item>
-    </string-array>
+<!--    <string-array name="category_options">-->
+<!--        <item>All</item>-->
+<!--        <item>Sunglasses</item>-->
+<!--        <item>Caps</item>-->
+<!--    </string-array>-->
 </resources>

@@ -57,26 +57,25 @@ class WomenSunglassesFragment : Fragment() {
         }
 
         // Observe filtered sunglasses list
-        viewModel.filteredSunglasses.observe(viewLifecycleOwner) { filteredList ->
-            sunglassesAdapter.submitList(filteredList)
-        }
-
-        // Set up Spinner listener for category selection
-        binding.categorySpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                val selectedCategory = parent.getItemAtPosition(position).toString()
-                viewModel.filterSunglassesByCategory(selectedCategory)
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {
-                // Optional: handle case where no category is selected, if needed
-            }
-        }
+//        viewModel.filteredSunglasses.observe(viewLifecycleOwner) { filteredList ->
+//            sunglassesAdapter.submitList(filteredList)
+//        }
+//
+//        // Set up Spinner listener for category selection
+//        binding.categorySpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+//            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+//                val selectedCategory = parent.getItemAtPosition(position).toString()
+//                viewModel.filterSunglassesByCategory(selectedCategory)
+//            }
+//
+//            override fun onNothingSelected(parent: AdapterView<*>) {
+//                // Optional: handle case where no category is selected, if needed
+//            }
+//        }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
 }

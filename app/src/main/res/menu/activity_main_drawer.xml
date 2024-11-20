@@ -24,9 +24,9 @@
             android:title="@string/menu_women_sunglasses" />
 
         <item
-            android:id="@+id/nav_eyesight_sunglasses"
+            android:id="@+id/nav_kids_sunglasses"
             android:icon="@drawable/baseline_remove_red_eye_24"
-            android:title="@string/menu_eyesight_sunglasses" />
+            android:title="@string/menu_kids_sunglasses" />
 
         <item
             android:id="@+id/nav_review"

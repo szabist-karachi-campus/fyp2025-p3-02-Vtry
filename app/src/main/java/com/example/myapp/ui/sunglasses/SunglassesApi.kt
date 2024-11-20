@@ -50,39 +50,3 @@ class SunglassesApi(private val context: Context) {
 }
 
 
-
-
-//
-//import okhttp3.OkHttpClient
-//import okhttp3.logging.HttpLoggingInterceptor
-//import retrofit2.Retrofit
-//import retrofit2.converter.gson.GsonConverterFactory
-//import retrofit2.http.GET
-//
-//interface SunglassesApi {
-//    @GET("products") // Ensure this matches your API endpoint
-//    suspend fun getSunglasses(): List<Sunglasses>
-//}
-//
-//object RetrofitInstance {
-//    private val logging = HttpLoggingInterceptor().apply {
-//        level = HttpLoggingInterceptor.Level.BODY
-//    }
-//
-//    private val client = OkHttpClient.Builder()
-//        .addInterceptor(logging)
-//        .build()
-//
-//    private val retrofit by lazy {
-//        Retrofit.Builder()
-//            .baseUrl("http://192.168.68.105:3000/")
-////            .baseUrl("http://192.168.68.103:81/Vtry/products.php")
-//            .client(client)
-//            .addConverterFactory(GsonConverterFactory.create())
-//            .build()
-//    }
-//
-//    val sunglassesApi: SunglassesApi by lazy {
-//        retrofit.create(SunglassesApi::class.java)
-//    }
-//}

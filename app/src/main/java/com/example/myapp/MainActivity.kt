@@ -63,7 +63,7 @@ class MainActivity : AppCompatActivity() {
         appBarConfiguration = AppBarConfiguration(
             setOf(
                 R.id.nav_home, R.id.nav_gallery, R.id.nav_men_sunglasses,
-                R.id.nav_women_sunglasses, R.id.nav_eyesight_sunglasses,
+                R.id.nav_women_sunglasses, R.id.nav_kids_sunglasses,
                 R.id.nav_review
             ), drawerLayout
         )

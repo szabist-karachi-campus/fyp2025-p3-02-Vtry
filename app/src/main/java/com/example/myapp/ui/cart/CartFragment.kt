@@ -56,29 +56,27 @@ class CartFragment : Fragment() {
             }
         })
 
-//        binding.placeOrderButton.setOnClickListener {
-//            val orderPlaced = cartViewModel.placeOrder()
-//            if (orderPlaced) {
-//                Snackbar.make(binding.root, "Proceed to Payment!", 500).show() // 500ms duration
-//                val totalPrice = cartViewModel.cartItems.value?.sumOf { it.price } ?: 0.0 // Calculate total price
-//                Log.d("CartFragment", "Total Price for Payment: $totalPrice")
-//                val paymentFragment = PaymentFragment.newInstance(totalPrice) // Create PaymentFragment instance with total price
-//                paymentFragment.show(parentFragmentManager, "PaymentFragment")
-//            } else {
-//                Snackbar.make(binding.root, "Cart is empty. Add items before placing an order.", 500).show() // 500ms duration
-//            }
-//        }
-
         binding.placeOrderButton.setOnClickListener {
             val cartItems = cartViewModel.cartItems.value.orEmpty()
             if (cartItems.isNotEmpty()) {
-                val totalPrice = cartItems.sumOf { it.price }
-                val paymentFragment = PaymentFragment.newInstance(totalPrice)
-                paymentFragment.show(parentFragmentManager, "PaymentDialog")
+                // Show a prompt instead of proceeding to payment
+                Snackbar.make(
+                    binding.root,
+                    "Order placed successfully! Total items: ${cartItems.size}.",
+                    Snackbar.LENGTH_SHORT
+                ).show()
+
+                // Optionally, clear the cart after placing the order
+                cartViewModel.clearCart()
             } else {
-                Snackbar.make(binding.root, "Cart is empty. Add items before placing an order.", Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(
+                    binding.root,
+                    "Cart is empty. Add items before placing an order.",
+                    Snackbar.LENGTH_SHORT
+                ).show()
             }
         }
+
     }
 
 
