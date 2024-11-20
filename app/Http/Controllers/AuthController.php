@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
-use App\Models\Admin;  
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +17,7 @@ class AuthController extends Controller
             $validator = Validator::make($request->all(), [
                 'email' => 'required|email|unique:users',
                 'username' => 'required|string|max:255',
-                'password' => 'required|string|min:6',
+                'password' => 'required|string|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*?&]/',
                 'role' => 'required|string',
                 'company_name' => 'nullable|string|max:255'
             ]);
@@ -50,7 +49,7 @@ class AuthController extends Controller
             // Validate login request
             $validator = Validator::make($request->all(), [
                 'email' => 'required|email',
-                'password' => 'required|string|min:6',
+                'password' => 'required|string|min:8',
             ]);
 
             if ($validator->fails()) {
@@ -65,6 +64,13 @@ class AuthController extends Controller
             }
 
             $user = Auth::user();
+
+            // Prepare user data for response
+            $userData = [
+                'username' => $user->username,
+                'email' => $user->email,
+                'role' => $user->role,
+            ];
             // Check if the logged-in user is admin
             if ($user->role === 'admin') {
                 return response()->json(['status' => 'success', 'message' => 'Admin login successful', 'user' => $user]);
