@@ -7,6 +7,7 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.NavController
@@ -35,6 +36,7 @@ class MainActivity : AppCompatActivity() {
 
         setupFab()
         setupNavigation()
+        updateNavigationHeader() // Update the header with user data
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             updateUIForDestination(destination.id)
@@ -71,6 +73,21 @@ class MainActivity : AppCompatActivity() {
         navView.setupWithNavController(navController)
     }
 
+    private fun updateNavigationHeader() {
+        val navView: NavigationView = binding.navView
+        val headerView = navView.getHeaderView(0)
+        val usernameTextView: TextView = headerView.findViewById(R.id.textViewName)
+        val emailTextView: TextView = headerView.findViewById(R.id.textViewEmail)
+
+        // Assuming the username and email are stored in SharedPreferences after login
+        val sharedPrefs = getSharedPreferences("user_prefs", MODE_PRIVATE)
+        val username = sharedPrefs.getString("username", "")
+        val email = sharedPrefs.getString("email", "")
+
+        usernameTextView.text = username
+        emailTextView.text = email
+    }
+
     private fun updateUIForDestination(destinationId: Int) {
         val navView: NavigationView = binding.navView
         when (destinationId) {
@@ -92,6 +109,8 @@ class MainActivity : AppCompatActivity() {
                 navView.menu.clear()
                 navView.inflateMenu(R.menu.activity_main_drawer)
                 unlockDrawer()
+
+                updateNavigationHeader()
             }
         }
         invalidateOptionsMenu()
@@ -108,6 +127,8 @@ class MainActivity : AppCompatActivity() {
                 // Set vendor menu for NavigationView
                 navView.menu.clear()
                 navView.inflateMenu(R.menu.vendor_main_drawer)
+
+                updateNavigationHeader()
             }
         }
         invalidateOptionsMenu()

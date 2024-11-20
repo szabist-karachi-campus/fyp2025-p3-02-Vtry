@@ -3,6 +3,7 @@ package com.example.myapp.ui.login
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -63,6 +64,12 @@ class LoginFragment : Fragment() {
             return
         }
 
+        // Email format validation
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            Toast.makeText(requireContext(), "Invalid email format", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         val url = Constants.BASE_URL + "login" // Laravel API endpoint
         val stringRequest = object : StringRequest(Method.POST, url,
             Response.Listener { response ->
@@ -71,7 +78,13 @@ class LoginFragment : Fragment() {
                     if (jsonResponse.getString("status") == "success") {
                         val user = jsonResponse.getJSONObject("user")
                         val role = user.getString("role")
-                        saveUserRole(role)
+                        val username = user.getString("username")
+                        val userEmail = user.getString("email")
+
+                        // Save user data in SharedPreferences
+                        saveUserData(username, userEmail, role)
+
+//                        saveUserRole(role)
                         navigateBasedOnRole(role)
                         Toast.makeText(requireContext(), "Login Successful", Toast.LENGTH_SHORT).show()
                     } else {
@@ -83,7 +96,7 @@ class LoginFragment : Fragment() {
                 }
             },
             Response.ErrorListener { error ->
-                Toast.makeText(requireContext(), "Network Error: ${error.message ?: "Unknown error"}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Invalid Credentials", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
@@ -96,7 +109,9 @@ class LoginFragment : Fragment() {
 
         // Set retry policy
         stringRequest.retryPolicy = DefaultRetryPolicy(
-            DefaultRetryPolicy.DEFAULT_TIMEOUT_MS,
+//            DefaultRetryPolicy.DEFAULT_TIMEOUT_MS,
+//            DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
+            10_000, //10,000 milliseconds
             DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
             DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
         )
@@ -106,9 +121,14 @@ class LoginFragment : Fragment() {
         queue.add(stringRequest)
     }
 
-    private fun saveUserRole(role: String) {
+    private fun saveUserData(username: String, email: String, role: String) {
         val sharedPreferences = requireContext().getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
-        sharedPreferences.edit().putString("user_type", role).apply()
+        sharedPreferences.edit().apply {
+            putString("username", username)
+            putString("email", email)
+            putString("user_type", role) // Save the role
+            apply()
+        }
     }
 
     private fun navigateBasedOnRole(role: String) {
@@ -123,5 +143,4 @@ class LoginFragment : Fragment() {
             else -> Toast.makeText(requireContext(), "Unknown role: $role", Toast.LENGTH_SHORT).show()
         }
     }
-    //val url = "http://192.168.68.107:81/Vtry/login.php"
 }

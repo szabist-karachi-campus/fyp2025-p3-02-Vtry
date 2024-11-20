@@ -49,11 +49,11 @@
         tools:layout="@layout/fragment_admin_home_page" />
 
     <!-- Customer Home Page Fragment -->
-    <fragment
-        android:id="@+id/customerHomePageFragment"
-        android:name="com.example.myapp.ui.customer.CustomerHomePageFragment"
-        android:label="Customer Home Page"
-        tools:layout="@layout/fragment_customer_home_page" />
+<!--    <fragment-->
+<!--        android:id="@+id/customerHomePageFragment"-->
+<!--        android:name="com.example.myapp.ui.customer.CustomerHomePageFragment"-->
+<!--        android:label="Customer Home Page"-->
+<!--        tools:layout="@layout/fragment_customer_home_page" />-->
 
     <!-- Vendor Home Page Fragment -->
     <fragment

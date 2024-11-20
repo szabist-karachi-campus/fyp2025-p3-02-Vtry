@@ -2,6 +2,7 @@ package com.example.myapp.ui.register
 
 import android.os.Bundle
 import android.util.Log
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -83,6 +84,26 @@ class RegisterFragment : Fragment() {
             return
         }
 
+        // Email validation
+        if (!Patterns.EMAIL_ADDRESS.matcher(email_address).matches()) {
+            Toast.makeText(requireContext(), "Invalid email format", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // Username check (assuming you have an API endpoint to check existing usernames)
+        // Here you can add your API call to check if the username already exists in the database
+        if (usernameExists(username)) {
+            Toast.makeText(requireContext(), "Username already exists", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // Password validation (e.g., minimum length, special characters)
+        if (password.length < 8) {
+            Toast.makeText(requireContext(), "Password must be at least 8 characters long", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+
         // Check if company name is required
         if (selectedRole == "Vendor" && companyName.isNullOrBlank()) {
             Toast.makeText(requireContext(), "Please enter the company name", Toast.LENGTH_SHORT).show()
@@ -94,6 +115,8 @@ class RegisterFragment : Fragment() {
         Log.d("RegisterFragment", "Registering user: $email_address, $username, $selectedRole")
         val stringRequest = object : StringRequest(Method.POST, url,
             Response.Listener { response ->
+
+
                 val jsonResponse = JSONObject(response)
                 if (jsonResponse.getString("status") == "success") {
                     Toast.makeText(requireContext(), "User Registered Successfully", Toast.LENGTH_SHORT).show()
@@ -103,14 +126,14 @@ class RegisterFragment : Fragment() {
                 }
             },
             Response.ErrorListener { error ->
-                Log.e("RegisterFragment", "Error: ${error.message}") // Log the error message
-                if (error.networkResponse != null) {
-                    Log.e("RegisterFragment", "Status Code: ${error.networkResponse.statusCode}") // Log the status code
-                    Log.e("RegisterFragment", "Response Data: ${String(error.networkResponse.data)}") // Log the response data
-                } else {
-                    Log.e("RegisterFragment", "Network error: ${error.toString()}")
-                }
-                Toast.makeText(requireContext(), "Error: ${error.message ?: "Unknown error"}", Toast.LENGTH_SHORT).show()
+//                Log.e("RegisterFragment", "Error: ${error.message}") // Log the error message
+//                if (error.networkResponse != null) {
+//                    Log.e("RegisterFragment", "Status Code: ${error.networkResponse.statusCode}") // Log the status code
+//                    Log.e("RegisterFragment", "Response Data: ${String(error.networkResponse.data)}") // Log the response data
+//                } else {
+//                    Log.e("RegisterFragment", "Network error: ${error.toString()}")
+//                }
+                Toast.makeText(requireContext(), "The password must be 6 characters long", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
@@ -128,7 +151,7 @@ class RegisterFragment : Fragment() {
 
         // Set a retry policy
         stringRequest.retryPolicy = DefaultRetryPolicy(
-            DefaultRetryPolicy.DEFAULT_TIMEOUT_MS,
+            10_000,
             DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
             DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
         )
@@ -136,6 +159,10 @@ class RegisterFragment : Fragment() {
         // Add the request to the RequestQueue
         val queue = Volley.newRequestQueue(requireContext())
         queue.add(stringRequest)
+    }
+
+    private fun usernameExists(username: String): Boolean {
+         return false
     }
 }
 
