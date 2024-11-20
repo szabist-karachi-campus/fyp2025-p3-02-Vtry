@@ -83,11 +83,6 @@ class LoginFragment : Fragment() {
                 }
             },
             Response.ErrorListener { error ->
-//                Log.e("LoginFragment", "Error: ${error.message}")
-//                if (error.networkResponse != null) {
-//                    Log.e("LoginFragment", "Status Code: ${error.networkResponse.statusCode}")
-//                    Log.e("LoginFragment", "Response Data: ${String(error.networkResponse.data)}")
-//                }
                 Toast.makeText(requireContext(), "Network Error: ${error.message ?: "Unknown error"}", Toast.LENGTH_SHORT).show()
             }
         ) {
@@ -124,7 +119,7 @@ class LoginFragment : Fragment() {
         when (role) {
             "Customer" -> findNavController().navigate(R.id.action_loginFragment_to_nav_Home, null, navOptions)
             "Vendor" -> findNavController().navigate(R.id.action_loginFragment_to_vendorHomePageFragment, null, navOptions)
-            // "Admin" -> findNavController().navigate(R.id.action_loginFragment_to_adminHomePageFragment)
+             "Admin" -> findNavController().navigate(R.id.action_loginFragment_to_adminHomePageFragment)
             else -> Toast.makeText(requireContext(), "Unknown role: $role", Toast.LENGTH_SHORT).show()
         }
     }
