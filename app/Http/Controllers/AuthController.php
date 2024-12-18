@@ -64,7 +64,6 @@ class AuthController extends Controller
             }
 
             $user = Auth::user();
-
             // Prepare user data for response
             $userData = [
                 'username' => $user->username,
@@ -81,4 +80,31 @@ class AuthController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Login failed.'], 500);
         }
     }
+
+    public function updateProfile(Request $request)
+    {
+        try {
+            // Validate input
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email|unique:users,email,' . $request->username . ',username',
+                'password' => 'required|string|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*?&]/',
+            ]);
+    
+            if ($validator->fails()) {
+                return response()->json(['status' => 'error', 'message' => $validator->errors()], 400);
+            }
+    
+            // Find user by username
+            $user = User::where('username', $request->username)->first();
+           
+            $user->email = $request->email;
+            $user->password = Hash::make($request->password);
+            $user->save();
+    
+            return response()->json(['status' => 'success', 'message' => 'Profile updated successfully']);
+        } catch (\Exception $e) {
+            \Log::error('Profile update failed: ' . $e->getMessage());
+            return response()->json(['status' => 'error', 'message' => 'Profile update failed.'], 500);
+        }
+    }  
 }

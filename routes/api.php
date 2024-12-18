@@ -23,7 +23,7 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 // Admin-specific routes (only for admin users)
-Route::middleware('auth:api')->get('/admin/dashboard', function (Request $request) {
+Route::middleware('auth')->get('/admin/dashboard', function (Request $request) {
     // Only accessible by admins
     if ($request->user()->role === 'admin') {
         return response()->json(['message' => 'Welcome to the Admin Dashboard']);
@@ -31,11 +31,21 @@ Route::middleware('auth:api')->get('/admin/dashboard', function (Request $reques
     return response()->json(['message' => 'Unauthorized'], 403);
 });
 
+// Add the update-profile route
+Route::post('/update_profile', [AuthController::class, 'updateProfile']);
+
 // Get all reviews
 // Route::get('/reviews', [ReviewController::class, 'fetchReviews']);
 // Submit a review
 Route::post('/reviews', [ReviewController::class, 'submitReview']);
 
+// Create product (ensure the user is authenticated)
+Route::post('/create-product', [ProductController::class, 'createProduct']);
+Route::delete('/delete-product/{id}', [ProductController::class, 'deleteProduct']);
+Route::put('/update-product/{id}', [ProductController::class, 'updateProduct']);
+Route::get('/products', [ProductController::class, 'getAllProducts']);
 
-// Define an API route to fetch all products
-Route::get('/products', [ProductController::class, 'index']);
+// Route::middleware('auth')->group(function () {
+//     Route::post('/create-product', [ProductController::class, 'createProduct']);
+//     Route::get('/products', [ProductController::class, 'getAllProducts']);
+// });

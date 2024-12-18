@@ -2,111 +2,136 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
+use App\Models\Product;
+
 
 class ProductController extends Controller
 {
-    public function index(): JsonResponse
+    public function createProduct(Request $request)
     {
-        $products = [
-            [
-                'name' => 'Blue Aviator Glasses',
-                'image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9_G5aIIHX0qVSowTMeGS-WzIAll_1jWoKAg&s',
-                'price' => 12.99,
-                'gender' => 'men',
-                'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
-                'category' => 'sunglasses'
-            ],
-            [
-                'name' => 'Square Red & Navy Sunglasses',
-                'image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg4fAiQ96GAxhYcmIrPFjwGYIEKRCz3uq0fw&s',
-                'price' => 9.50,
-                'gender' => 'men',
-                'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
-                'category' => 'sunglasses'
-            ],
-            [
-                'name' => 'Cap 1',
-                'image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZWcJCp2bi5DQWw6XyT8D3ZjNscC4Go3yoAw&s',
-                'price' => 8.01,
-                'gender' => 'men',
-                'description' => 'They provide both UV protection and a fashionable look.',
-                'category' => 'cap'
-            ],
-            [
-                'name' => 'Cap 2',
-                'image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNrzbaj7iI0KVX9dy2JtC0lBCK5MAfsB4nqQ&s',
-                'price' => 9.50,
-                'gender' => 'men',
-                'description' => 'They provide both UV protection and a fashionable look.',
-                'category' => 'cap'
-            ],
-            [
-                'name' => 'Polarized Glasses',
-                'image' => 'https://optical.pk/wp-content/uploads/2022/10/Stylish-Sunglasses-F5867-1.jpg',
-                'price' => 15.00,
-                'gender' => 'women',
-                'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
-                'category' => 'sunglasses'
-            ],
-            [
-                'name' => 'Square Red & Navy Sunglasses',
-                'image' => 'https://n.nordstrommedia.com/id/sr3/6231f74f-cc9b-4906-aa4c-3b3433ac94e4.jpeg?h=365&w=240&dpr=2',
-                'price' => 10.00,
-                'gender' => 'women',
-                'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
-                'category' => 'sunglasses'        
-            ],
-            [
-                'name' => 'Cap 3',
-                'image' => 'https://www.limelight.pk/cdn/shop/files/DSC_9061_4b980960-0e60-4583-8171-13aa690ffdc4.jpg?v=1720438022',
-                'price' => 100.0,
-                'gender' => 'women',
-                'description' => 'They provide both UV protection and a fashionable look.',
-                'category' => 'cap'
-            ],
-            [
-                'name' => 'Cap 4',
-                'image' => 'https://www.limelight.pk/cdn/shop/files/DSC05989_6c67a60a-b964-4210-8455-0d1477e5106e.jpg?v=1713940317',
-                'price' => 50.00,
-                'gender' => 'women',
-                'description' => 'They provide both UV protection and a fashionable look.',
-                'category' => 'cap'
-            ],
-            [
-                'name' => 'Polarized Glasses',
-                'image' => 'https://img.ebdcdn.com/product/frame/gray/mt6508_0.jpg?im=Resize,width=600,height=300,aspect=fill;UnsharpMask,sigma=1.0,gain=1.0&q=85',
-                'price' => 15.00,
-                'gender' => 'kids',
-                'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
-                'category' => 'sunglasses'
-            ],
-            [
-                'name' => 'Square Red & Navy Sunglasses',
-                'image' => 'https://img.ebdcdn.com/product/frame/gray/mt6508_0.jpg?im=Resize,width=600,height=300,aspect=fill;UnsharpMask,sigma=1.0,gain=1.0&q=85',
-                'price' => 10.00,
-                'gender' => 'kids',
-                'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
-                'category' => 'sunglasses'
-            ],
-            [
-                'name' => 'Square Clear Green Sunglasses',
-                'image' => 'https://img.ebdcdn.com/product/frame/gray/mt6508_0.jpg?im=Resize,width=600,height=300,aspect=fill;UnsharpMask,sigma=1.0,gain=1.0&q=85',
-                'price' => 100.0,
-                'gender' => 'kids',
-                'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
-                'category' => 'cap'
-            ],
-            [
-                'name' => 'Aviator Shiny Gold Sunglasses',
-                'image' => 'https://img.ebdcdn.com/product/frame/gray/mt6508_0.jpg?im=Resize,width=600,height=300,aspect=fill;UnsharpMask,sigma=1.0,gain=1.0&q=85',
-                'price' => 50.00,
-                'gender' => 'kids',
-                'description' => 'The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.',
-                'category' => 'cap'
-            ],
-        ];
+        try {
+            // Validate incoming request data
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
+                'price' => 'required|numeric|min:0',
+                'description' => 'nullable|string',
+                'image' => 'nullable|string', // URL or Base64
+                'category' => 'required|string|max:100',
+                'gender' => 'required|string|max:50',
+            ]);
 
+            if ($validator->fails()) {
+                return response()->json(['status' => 'error', 'message' => $validator->errors()], 400);
+            }
+
+            // Handle image if it's Base64
+            $imagePath = null;
+            if ($request->has('image')) {
+                $image = $request->image;
+
+                // Check if the image is a Base64 encoded string
+                if (strpos($image, 'data:image') === 0) {
+                    // Extract the Base64 string and decode it
+                    list($type, $data) = explode(';', $image);
+                    list(, $data)      = explode(',', $data);
+                    $data = base64_decode($data);
+
+                    // Generate a unique file name
+                    $fileName = uniqid() . '.png'; // Or use a different format based on the image type
+                    Storage::disk('public')->put('products/' . $fileName, $data);
+                    $imagePath = Storage::url('products/' . $fileName);
+                } else {
+                    // Handle URI (assumed URL)
+                    $imagePath = $image;
+                }
+            }
+
+            // Get the authenticated user's ID
+            // $userId = auth()->id;  // Assuming the user is authenticated using JWT or session-based auth
+
+            // Insert the new product with the user_id
+            \DB::table('products')->insert([
+                'name' => $request->name,
+                'price' => $request->price,
+                'description' => $request->description,
+                'image' => $imagePath,
+                'category' => $request->category,
+                'gender' => $request->gender,
+                'created_at' => now(), // Current timestamp
+                'updated_at' => now(), // Current timestamp
+            ]);   
+
+            return response()->json(['status' => 'success', 'message' => 'Product created successfully'], 201);
+        } catch (\Exception $e) {
+            \Log::error('Product creation failed: ' . $e->getMessage());
+            return response()->json(['status' => 'error', 'message' => 'Product creation failed'], 500);
+        }
+    }
+
+
+    public function getAllProducts()
+    {
+        $products = Product::all();
         return response()->json($products);
+    }
+
+   
+    public function updateProduct(Request $request, $id)
+    {
+        $product = Product::find($id);
+        if ($product) {
+            // Handle image if it's Base64 or URL
+            $imagePath = $product->image;  // Keep the current image if no new image is provided
+
+            if ($request->has('image')) {
+                $image = $request->image;
+
+                // Check if the image is a Base64 encoded string
+                if (strpos($image, 'data:image') === 0) {
+                    // Extract the Base64 string and decode it
+                    list($type, $data) = explode(';', $image);
+                    list(, $data)      = explode(',', $data);
+                    $data = base64_decode($data);
+
+                    // Generate a unique file name
+                    $fileName = uniqid() . '.png'; // Or use a different format based on the image type
+                    Storage::disk('public')->put('products/' . $fileName, $data);
+                    $imagePath = Storage::url('products/' . $fileName);
+                } else {
+                    // Handle URI (assumed URL)
+                    $imagePath = $image;
+                }
+            }
+
+            $product->name = $request->input('name');
+            $product->price = $request->input('price');
+            $product->description = $request->input('description');
+            $product->image = $imagePath;
+            $product->category = $request->input('category');
+            $product->gender = $request->input('gender');
+            $product->save();
+
+            return response()->json(['message' => 'Product updated successfully']);
+        }
+
+        return response()->json(['message' => 'Product not found'], 404);
+    }
+
+    public function deleteProduct($id)
+    {
+        try {
+            $product = DB::table('products')->where('id', $id)->delete();
+
+            if ($product) {
+                return response()->json(['status' => 'success', 'message' => 'Product deleted successfully'], 200);
+            } else {
+                return response()->json(['status' => 'error', 'message' => 'Product not found'], 404);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => 'Failed to delete product'], 500);
+        }
     }
 }
