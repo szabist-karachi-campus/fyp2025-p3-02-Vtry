@@ -13,6 +13,9 @@ class CreatePersonalAccessTokensTable extends Migration
      */
     public function up()
     {
+        
+        // how to run specific table migration
+        // php artisan migrate --path=database\migrations\2019_12_14_000001_create_personal_access_tokens_table.php
         Schema::create('personal_access_tokens', function (Blueprint $table) {
             $table->id();
             $table->morphs('tokenable');

@@ -57,26 +57,27 @@ class AuthController extends Controller
             }
 
             // Attempt to authenticate
-            $credentials = $request->only('email', 'password');
-
-            if (!Auth::attempt($credentials)) {
+            if (!Auth::attempt($request->only('email', 'password'))) {
                 return response()->json(['status' => 'error', 'message' => 'Invalid email or password'], 401);
             }
 
             $user = Auth::user();
-            // Prepare user data for response
-            $userData = [
-                'username' => $user->username,
-                'email' => $user->email,
-                'role' => $user->role,
-            ];
-            // Check if the logged-in user is admin
-            if ($user->role === 'admin') {
-                return response()->json(['status' => 'success', 'message' => 'Admin login successful', 'user' => $user]);
-            }
-            return response()->json(['status' => 'success', 'message' => 'Login successful', 'user' => $user]);
+
+            // Generate a token for the user
+            $token = $user->createToken('auth_token')->plainTextToken;
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Login successful',
+                'user' => [
+                    'username' => $user->username,
+                    'email' => $user->email,
+                    'role' => $user->role,
+                ],
+                'token' => $token,
+            ]);
         } catch (\Exception $e) {
-            \Log::error('Login failed: '.$e->getMessage());
+            \Log::error('Login failed: ' . $e->getMessage());
             return response()->json(['status' => 'error', 'message' => 'Login failed.'], 500);
         }
     }

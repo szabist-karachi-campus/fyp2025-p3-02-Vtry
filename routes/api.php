@@ -39,13 +39,13 @@ Route::post('/update_profile', [AuthController::class, 'updateProfile']);
 // Submit a review
 Route::post('/reviews', [ReviewController::class, 'submitReview']);
 
-// Create product (ensure the user is authenticated)
-Route::post('/create-product', [ProductController::class, 'createProduct']);
-Route::delete('/delete-product/{id}', [ProductController::class, 'deleteProduct']);
-Route::put('/update-product/{id}', [ProductController::class, 'updateProduct']);
-Route::get('/products', [ProductController::class, 'getAllProducts']);
+// vendor route (ensure the user is authenticated)
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/create-product', [ProductController::class, 'createProduct']);
+    Route::get('/products', [ProductController::class, 'getVendorProducts']);
+    Route::delete('/delete-product/{id}', [ProductController::class, 'deleteProduct']);
+    Route::put('/update-product/{id}', [ProductController::class, 'updateProduct']);
+});
 
-// Route::middleware('auth')->group(function () {
-//     Route::post('/create-product', [ProductController::class, 'createProduct']);
-//     Route::get('/products', [ProductController::class, 'getAllProducts']);
-// });
+//customer route
+Route::get('/product', [ProductController::class, 'getCustomerProducts']);
