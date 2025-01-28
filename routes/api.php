@@ -17,22 +17,27 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\VendorController;
 
 //Login and Register
 Route::post('/register', [AuthController::class, 'register']);
+Route::post('/check_user_existence', [AuthController::class, 'checkUserExistence']);
+Route::get('/verify-email/{token}', [AuthController::class, 'verifyEmail']);
+Route::post('/vendors/{vendorId}/action', [VendorController::class, 'approveVendor']);
 Route::post('/login', [AuthController::class, 'login']);
 
+
 // Admin-specific routes (only for admin users)
-Route::middleware('auth')->get('/admin/dashboard', function (Request $request) {
-    // Only accessible by admins
-    if ($request->user()->role === 'admin') {
-        return response()->json(['message' => 'Welcome to the Admin Dashboard']);
-    }
-    return response()->json(['message' => 'Unauthorized'], 403);
-});
+// Route::middleware('auth')->get('/admin/dashboard', function (Request $request) {
+//     // Only accessible by admins
+//     if ($request->user()->role === 'admin') {
+//         return response()->json(['message' => 'Welcome to the Admin Dashboard']);
+//     }
+//     return response()->json(['message' => 'Unauthorized'], 403);
+// });
 
 // Add the update-profile route
-Route::post('/update_profile', [AuthController::class, 'updateProfile']);
+Route::middleware('auth:sanctum')->post('/update_profile', [AuthController::class, 'updateProfile']);
 
 // Get all reviews
 // Route::get('/reviews', [ReviewController::class, 'fetchReviews']);
@@ -49,3 +54,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
 //customer route
 Route::get('/product', [ProductController::class, 'getCustomerProducts']);
+//vendor route in admin
+Route::get('/vendor', [VendorController::class, 'getVendors']);
+

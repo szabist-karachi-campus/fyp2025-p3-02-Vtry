@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -15,7 +16,13 @@ class User extends Authenticatable
         'username',
         'password',
         'role',
+        'address',
+        'phone',
         'company_name',
+        'description',
+        'pic',
+        'email_verified_at',
+        'email_verification_token',
     ];
 
     protected $hidden = [
@@ -23,4 +30,10 @@ class User extends Authenticatable
     ];
 
     public $timestamps = false; // No timestamps in your users table
+
+    // Generate a unique token for email verification
+    public static function generateVerificationToken()
+    {
+        return Str::random(60);
+    }
 }
