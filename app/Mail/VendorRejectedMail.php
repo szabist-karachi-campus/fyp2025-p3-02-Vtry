@@ -2,33 +2,30 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Queue\SerializesModels;
 use Illuminate\Mail\Mailable;
+use Illuminate\Queue\SerializesModels;
 
 class VendorRejectedMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $vendor;
-    public $reason;
+    public $user;
 
-    public function __construct($vendor, $reason)
+    public function __construct(User $user)
     {
-        $this->vendor = $vendor;
-        $this->reason = $reason;
+        $this->user = $user;
     }
 
     public function build()
     {
-        $htmlContent = "
-            <p>Dear {$this->vendor->username},</p>
-            <p>We regret to inform you that your vendor application has been rejected for the following reason:</p>
-            <p><strong>{$this->reason}</strong></p>
-            <p>If you have any questions or would like further clarification, please contact our support team.</p>
-        ";
-
-        return $this->subject('Your Vendor Account Has Been Rejected')
-                    ->html($htmlContent);
+        return $this->subject('Vendor Application Rejected')
+                    ->html(
+                        '<h1>Hello, ' . $this->user->username . '</h1>' .
+                        '<p>We regret to inform you that your application to become a vendor on our platform has been rejected.</p>' .
+                        '<p>If you have any questions or concerns, feel free to reach out to our support team.</p>' .
+                        '<p>Thank you for your understanding.</p>'
+                    );
     }
 }

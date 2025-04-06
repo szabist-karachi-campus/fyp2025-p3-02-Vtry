@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Storage;
 
 class AuthController extends Controller
 {
+    
     public function register(Request $request)
     {
         DB::beginTransaction();
@@ -57,32 +58,36 @@ class AuthController extends Controller
                 }
             }
 
-            // Generate a strong random password
-            $generatedPassword = Str::random(12); // 12-character password
+            // Initialize password and verification token
+            $generatedPassword = null;
             $verificationToken = User::generateVerificationToken();
-            Log::info('Generated password: ' . $generatedPassword);
 
             // User Creation
-            $user = User::create([
+            $userData = [
                 'email' => $request->email,
                 'username' => $request->username,
-                'password' => Hash::make($generatedPassword),
                 'address' => $request->address,
                 'phone' => $request->phone,
                 'role' => $request->role,
                 'company_name' => $request->company_name,
                 'description' => $request->description,
                 'pic' => $imagePath,
-                'email_verified_at' => now(),
-                'email_verification_token' => User::generateVerificationToken(), 
-            ]);
+                'email_verification_token' => $verificationToken,
+            ];
+
+            // Generate password only for Customer
+            if ($request->role !== 'Vendor') {
+                $generatedPassword = Str::random(12);
+                $userData['password'] = Hash::make($generatedPassword);
+                $userData['email_verified_at'] = now();
+            }else {
+                // Set a default password (or leave it as null)
+                $userData['password'] = null;
+            }
+
+            $user = User::create($userData);
 
             DB::commit();
-
-            // // Send email verification with a reset link
-            // $verificationLink = url('/api/verify-email/' . $user->email_verification_token);
-            // Mail::to($user->email)->send(new \App\Mail\VerifyEmail($user, $verificationLink, $generatedPassword));
-            // Log::info('Verification email sent to: ' . $user->email);
 
             // Email logic based on role
             if ($user->role === 'Customer') {

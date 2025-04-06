@@ -18,23 +18,18 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\VendorController;
+use App\Http\Controllers\ForgotPasswordController;
+
 
 //Login and Register
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/check_user_existence', [AuthController::class, 'checkUserExistence']);
 Route::get('/verify-email/{token}', [AuthController::class, 'verifyEmail']);
 Route::post('/vendors/{vendorId}/action', [VendorController::class, 'approveVendor']);
+Route::post('/vendor/{id}/reject', [VendorController::class, 'rejectVendor']);
 Route::post('/login', [AuthController::class, 'login']);
-
-
-// Admin-specific routes (only for admin users)
-// Route::middleware('auth')->get('/admin/dashboard', function (Request $request) {
-//     // Only accessible by admins
-//     if ($request->user()->role === 'admin') {
-//         return response()->json(['message' => 'Welcome to the Admin Dashboard']);
-//     }
-//     return response()->json(['message' => 'Unauthorized'], 403);
-// });
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendOTP']);
+Route::post('/verify-otp', [ForgotPasswordController::class, 'resetPassword']);
 
 // Add the update-profile route
 Route::middleware('auth:sanctum')->post('/update_profile', [AuthController::class, 'updateProfile']);
