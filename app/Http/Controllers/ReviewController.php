@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Review; // Ensure you import the Review model
+use App\Models\Review; 
 
 class ReviewController extends Controller
 {
@@ -25,5 +25,10 @@ class ReviewController extends Controller
 
         // Return a response
         return response()->json(['status' => 'success']);
+    }
+
+    public function fetchReviews(){
+        $reviews = Review::inRandomOrder()->limit(3)->get();
+        return response()->json(['status' => 'success', 'data' => $reviews]);
     }
 }

@@ -163,12 +163,17 @@ class AuthController extends Controller
                 return response()->json(['status' => 'error', 'message' => $validator->errors()], 400);
             }
 
-            // Attempt to authenticate
-            if (!Auth::attempt($request->only('email', 'password'))) {
-                return response()->json(['status' => 'error', 'message' => 'Invalid email or password'], 401);
+            $user = User::where('email', $request->email)->first();
+
+            if (!$user) {
+                return response()->json(['status' => 'error', 'message' => 'Incorrect email'], 401);
+            }
+    
+            if (!Hash::check($request->password, $user->password)) {
+                return response()->json(['status' => 'error', 'message' => 'Incorrect password'], 401);
             }
 
-            $user = Auth::user();
+            Auth::login($user);
 
             // Generate a token for the user
             $token = $user->createToken('auth_token')->plainTextToken;
@@ -180,6 +185,9 @@ class AuthController extends Controller
                     'username' => $user->username,
                     'email' => $user->email,
                     'role' => $user->role,
+                    'address' => $user->address,
+                    'phone' => $user->phone,
+                    'pic' => $user->pic,
                 ],
                 'token' => $token,
             ]);
@@ -188,36 +196,59 @@ class AuthController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Login failed.'], 500);
         }
     }
-
     public function updateProfile(Request $request)
     {
         try {
-            // Validate input
-            $validator = Validator::make($request->all(), [
-                'email' => 'required|email|unique:users,email,' . Auth::id(),
-                'password' => 'required|string|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*?&]/',
-                // 'address' => 'required|string|max:255',  
-                // 'phone' => 'required|string|max:15',
-            ]);
-    
-            if ($validator->fails()) {
-                return response()->json(['status' => 'error', 'message' => $validator->errors()], 400);
-            }
-    
-            // Find user by username
-            // $user = User::where('username', $request->username)->first();
             $user = Auth::user();
-            
+
+            // Validation
+            $validator = Validator::make($request->all(), [
+                'username' => 'required|string|max:255',
+                'email' => 'required|email|unique:users,email,' . $user->id,
+                'address' => 'required|string|max:255',
+                'phone' => 'required|string|max:15',
+                'password' => 'nullable|string|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*?&]/',
+                'current_password' => 'required_with:password|string'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Validation failed.',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            // Check old password if new password is provided
+            if ($request->filled('password')) {
+                if (!Hash::check($request->current_password, $user->password)) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Your old password is wrong. Try again.'
+                    ], 400);
+                }
+
+                $user->password = Hash::make($request->password);
+            }
+
+            // Update other profile fields
+            $user->username = $request->username;
             $user->email = $request->email;
-            $user->password = Hash::make($request->password);
-            // $user->address = $request->address;
-            // $user->phone = $request->phone;
+            $user->address = $request->address;
+            $user->phone = $request->phone;
+
             $user->save();
-    
-            return response()->json(['status' => 'success', 'message' => 'Profile updated successfully']);
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Profile updated successfully'
+            ]);
         } catch (\Exception $e) {
             \Log::error('Profile update failed: ' . $e->getMessage());
-            return response()->json(['status' => 'error', 'message' => 'Profile update failed.'], 500);
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Profile update failed.'
+            ], 500);
         }
-    }    
+    }
 }

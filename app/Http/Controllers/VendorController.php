@@ -72,5 +72,13 @@ class VendorController extends Controller
         ]);
     }
 
+    public function getVendorBrands(){
+        $brand = User::where('role', 'vendor')
+                    ->whereNotNull('company_name')
+                    ->select('company_name')
+                    ->distinct()
+                    ->get();
 
+        return response()->json($brand);
+    }
 }

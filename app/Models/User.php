@@ -36,4 +36,9 @@ class User extends Authenticatable
     {
         return Str::random(60);
     }
+
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
 }
